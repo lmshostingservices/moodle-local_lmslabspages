@@ -1,5 +1,11 @@
 # Changelog
 
+## [v3.0.1] - 2026-12-14
+
+### Fixed
+- Security: the licence check with lms-labs.com sends the Site ID and API key in the request body instead of the web address, so they are no longer written to web server or proxy logs. It no longer follows redirects.
+- Nothing to do after upgrading.
+
 ## [v3.0.0] - 2026-12-09
 
 ### Changed

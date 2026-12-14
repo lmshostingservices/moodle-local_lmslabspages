@@ -113,13 +113,20 @@ class unlock_verifier {
 
         require_once($CFG->libdir . '/filelib.php');
         $curl = new \curl();
-        $curl->setopt(['CURLOPT_TIMEOUT' => 10, 'CURLOPT_CONNECTTIMEOUT' => 5]);
+        $curl->setopt([
+            'CURLOPT_TIMEOUT' => 10,
+            'CURLOPT_CONNECTTIMEOUT' => 5,
+            'CURLOPT_FOLLOWLOCATION' => false,
+        ]);
+        $curl->setHeader(['Content-Type: application/json', 'Accept: application/json']);
 
-        $response = $curl->get(self::API_URL, [
+        // The credentials go in the request body, not the address, so they are not written
+        // to web server or proxy logs.
+        $response = $curl->post(self::API_URL, json_encode([
             'pluginId' => self::PLUGIN_ID,
             'siteId'   => $credentials['siteid'],
             'apiKey'   => $credentials['apikey'],
-        ]);
+        ]));
         $httpcode = (int)($curl->get_info()['http_code'] ?? 0);
 
         if ($httpcode !== 200 || empty($response)) {
