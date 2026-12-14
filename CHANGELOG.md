@@ -1,5 +1,11 @@
 # Changelog
 
+## [v3.0.2] - 2026-12-14
+
+### Fixed
+- Privacy: Moodle's privacy tools now list Google Fonts and Bunny Fonts. When a page design uses one of their fonts, each visitor's browser loads the font file from that service, which sees the visitor's IP address. No page content is sent.
+- Nothing to do after upgrading.
+
 ## [v3.0.1] - 2026-12-14
 
 ### Fixed

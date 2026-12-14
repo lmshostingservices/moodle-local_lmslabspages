@@ -86,6 +86,11 @@ class provider implements
             'timemodified' => 'privacy:metadata:audience:timemodified',
         ], 'privacy:metadata:audience');
 
+        // Only when a page design uses Google Fonts or Bunny Fonts: the visitor's browser loads the font from there.
+        $collection->add_external_location_link('fontproviders', [
+            'ipaddress' => 'privacy:metadata:fontproviders:ipaddress',
+        ], 'privacy:metadata:fontproviders');
+
         return $collection;
     }
 
